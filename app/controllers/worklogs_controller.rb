@@ -1,12 +1,12 @@
 class WorklogsController < ApplicationController
 	# before_action :set_worklog, only: %i[update destroy]
-	# before_action :set_user, only: %i[index new create]
+	before_action :set_user, only: %i[index new create]
 
 	def index
 		@from = params[:from]
 		@to = params[:to]
-		@user = User.all
-		@summary = @user.daily_summary(@from, @to)
+		# @user = User.all
+		@summary = User.daily_summary(@from, @to)
 	end
 
 	def new
@@ -48,9 +48,9 @@ class WorklogsController < ApplicationController
 
 	private
 
-	# def set_user
-	# 	@user = User.find(params[:user_id])
-	# end
+	def set_user
+		@user = User.first
+	end
 
 	# def set_worklog
 	# 	@worklog = Worklog.find(params[:id])
