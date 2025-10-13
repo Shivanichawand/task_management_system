@@ -1,0 +1,30 @@
+<h2>%= @user.name %> -Work Summary</h2>
+
+<%= form_with url: user_worklogs_path(@user), method: :get, local: true do %>
+	<%=date_field_tag :from, @from %>
+	<%=date_field_tag :to, @to %>
+	<%=submit_tag "Filter" %>
+<% end %>
+
+
+<table border="1">
+	<tr>
+		<th> User </th>
+		<th> Date </th>
+		<th>Hours</th>
+		<th> Note</th>
+	</tr>
+	<%  @summaries.each do |summary| %>
+	<% total = summary.total_hours.to_f %>
+	<%color = total < @user.preferred_working_hour_per_day ? "red" : "green" %>
+	<tr style="color:<%= color %>">
+		<td> <%= summary.date.strftime('%d-%m-%y') %> </td>
+		<td> <%= total %> </td>
+		<td> <%= summary.note %> </td>
+		<td> <%= color.capitalize %> </td>
+	</tr>
+	<%end %>
+
+</table>
+
+<%= link_to 'Add NEw Worklog', new_worklog_path(@user)  %>
